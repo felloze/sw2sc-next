@@ -1,0 +1,12 @@
+{
+  "entry": "open",
+  "description": "A mechanical assembly whose parts are modelled (thin bends, fillets) rather than imported bodies. Supply matching local fixture files in this folder; the case asks only that the assembly opens with no failed feature.",
+  "file": "machine.SLDASM",
+  "expect": {
+    "reply": {
+      "format": "sw2sc-next.open",
+      "name": "machine",
+      "errors": 0
+    }
+  }
+}

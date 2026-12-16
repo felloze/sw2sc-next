@@ -1,0 +1,6 @@
+{
+  "entry": "open",
+  "description": "The part path imports a SolidWorks part with its feature tree. Copy any SolidWorks part into this folder as part.SLDPRT.",
+  "file": "part.SLDPRT",
+  "expect": {}
+}

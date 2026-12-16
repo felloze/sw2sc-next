@@ -1,0 +1,13 @@
+{
+  "entry": "open",
+  "description": "A path leaving the assembly's folder is refused, and the refusal ends the import: the guest cannot catch it. Uses the same local fixture as assembly_probe.json.",
+  "file": "assembly.SLDASM",
+  "params": {
+    "probe_files": true,
+    "probe_outside": true
+  },
+  "expect": {
+    "error": "permission_denied",
+    "message": "is not a plain path inside the folder"
+  }
+}

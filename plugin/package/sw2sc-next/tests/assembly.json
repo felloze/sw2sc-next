@@ -1,0 +1,12 @@
+{
+  "entry": "open",
+  "description": "An assembly opens as a design: components, placements, and each part and subassembly linked to a design named after its own file. No counts are pinned here: place a matching local assembly fixture and the parts it names in this folder, keeping their names.",
+  "file": "assembly.SLDASM",
+  "expect": {
+    "reply": {
+      "format": "sw2sc-next.open",
+      "name": "assembly",
+      "errors": 0
+    }
+  }
+}

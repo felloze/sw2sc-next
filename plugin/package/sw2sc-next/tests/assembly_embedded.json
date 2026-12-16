@@ -1,0 +1,15 @@
+{
+  "entry": "open",
+  "description": "The same assembly with linking switched off: every subassembly expanded and each part's solid embedded in its own component. Uses the same local fixture as assembly.json.",
+  "file": "assembly.SLDASM",
+  "params": {
+    "link_subassemblies": false
+  },
+  "expect": {
+    "reply": {
+      "format": "sw2sc-next.open",
+      "name": "assembly",
+      "errors": 0
+    }
+  }
+}

@@ -1,0 +1,13 @@
+# Rust build output
+plugin/target/
+# Built plugin artifacts
+plugin/package/sw2sc-next/*.wasm
+plugin/*.zip
+# Local SolidWorks test fixtures (not redistributed)
+plugin/package/sw2sc-next/tests/*.sldprt
+plugin/package/sw2sc-next/tests/*.sldasm
+plugin/package/sw2sc-next/tests/*.SLDPRT
+plugin/package/sw2sc-next/tests/*.SLDASM
+# Python cache from build scripts
+__pycache__/
+*.pyc

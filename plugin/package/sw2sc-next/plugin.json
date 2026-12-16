@@ -1,0 +1,73 @@
+{
+  "id": "sw2sc-next",
+  "name": "SolidWorks Importer (sw2sc-next)",
+  "version": "0.1.0",
+  "description": "Opens SolidWorks parts and assemblies in SolidCraft with their feature tree, sketches, dimensions, constraints and features, checked against the saved solid.",
+  "capabilities": [
+    "formats@0.2",
+    "evaluate@0.2"
+  ],
+  "runtime": {
+    "module": "sw2sc-next.wasm",
+    "commands": [],
+    "entries": [
+      {
+        "name": "open",
+        "kind": "importer",
+        "extensions": [
+          "sldprt",
+          "sldasm"
+        ],
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "language": {
+              "type": "string",
+              "title": "Interface language / 界面语言",
+              "default": "auto",
+              "oneOf": [
+                {
+                  "const": "auto",
+                  "title": "Auto (document language) / 自动（文档语言）"
+                },
+                {
+                  "const": "zh",
+                  "title": "简体中文"
+                },
+                {
+                  "const": "en",
+                  "title": "English"
+                }
+              ]
+            },
+            "link_subassemblies": {
+              "type": "boolean",
+              "title": "Link each part and subassembly to a design of its own, named after its file beside this one / 将每个零件和子装配链接到以其文件名命名的独立设计",
+              "default": true
+            },
+            "probe_files": {
+              "type": "boolean",
+              "title": "Report what files the host lets it read, without converting / 仅报告宿主允许读取的文件，不转换",
+              "default": false
+            },
+            "probe_outside": {
+              "type": "boolean",
+              "title": "Also ask for a path outside the opened file's folder / 同时请求打开文件目录之外的路径",
+              "default": false
+            }
+          }
+        }
+      }
+    ],
+    "limits": {
+      "fuel": 100000000000,
+      "memory_mib": 1024,
+      "deadline_ms": 600000,
+      "stack_kib": 16384
+    },
+    "permissions": {
+      "clock": true,
+      "input_folder": true
+    }
+  }
+}
