@@ -6,8 +6,10 @@ A clean-room SolidWorks → SolidCraft importer plugin, built on the open-source
 `sw2sc-next` packages the **SolidCraft importer plugin** from that lineage (the Rust
 `sw2sc-core` converter and the `sw2sc-plugin` WebAssembly component) together with its
 related test cases. It opens SolidWorks parts (`.sldprt`) and assemblies (`.sldasm`) in
-SolidCraft as editable designs, keeping the model structure and rebuilding the feature
-tree where SolidCraft can reproduce the saved solid.
+SolidCraft, keeping the model structure. Editable feature-tree modification of
+`.sldprt` parts is **limited support**: it works only when the plugin can decode the
+feature tree and reproduce the saved solid; otherwise the saved solid is imported and
+the loss report lists what was not converted.
 
 ## Origin and attribution
 
@@ -30,9 +32,13 @@ tree where SolidCraft can reproduce the saved solid.
 - Opens `.sldprt` parts with their feature tree: sketches, dimensions, relations,
   extrudes/cuts, revolves, fillets, chamfers, Hole Wizard holes, mirrors, patterns,
   threads, shells and more.
+- **Limited support for modifying `.sldprt` feature trees:** the tree is editable in
+  SolidCraft only when every step converts and the rebuild matches the solid SolidWorks
+  saved. Parts with unsupported features, sketches or end conditions fall back to the
+  saved solid as an Import feature, with the limitations listed in the loss report.
 - Opens `.sldasm` assemblies as designs: components, placements, hidden/suppressed
-  occurrences, part geometry, and optional links to designs named after the files beside
-  the assembly.
+  occurrences, part geometry, and optional links to separately converted designs named
+  after the files beside the assembly.
 - Rebuilds the feature tree in SolidCraft and checks it against the solid SolidWorks
   saved; when the rebuild matches, the design keeps the editable tree, otherwise the
   saved solid is embedded as an Import feature and the loss report lists what was not
@@ -51,6 +57,13 @@ Plugin manifest identity:
 | File extensions | `.sldprt`, `.sldasm` |
 | Capabilities | `formats@0.2`, `evaluate@0.2` |
 | Permissions | `clock`, `input_folder` |
+
+## Support status
+
+| Format | Import | Feature-tree modification |
+|---|---|---|
+| `.sldprt` (part) | Supported, including saved solid geometry | **Limited support** — editable only when the complete tree decodes and rebuilds to the saved solid; otherwise imported as a solid |
+| `.sldasm` (assembly) | Structure and geometry supported; optional links to designs beside it | Not supported (structure import only) |
 
 ## Interface language
 
